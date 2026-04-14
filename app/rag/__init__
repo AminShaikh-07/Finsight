@@ -1,0 +1,35 @@
+from qdrant_client import QdrantClient
+from qdrant_client.http.models import Distance, VectorParams
+from langchain_community.vectorstores import Qdrant
+
+# =====================
+# QDRANT CLIENT
+# =====================
+self.qdrant_client = QdrantClient(
+    url="http://localhost:6333"
+)
+
+self.collection_name = "documents"
+
+# =====================
+# CREATE COLLECTION (IMPORTANT)
+# =====================
+try:
+    self.qdrant_client.get_collection(self.collection_name)
+except:
+    self.qdrant_client.create_collection(
+        collection_name=self.collection_name,
+        vectors_config=VectorParams(
+            size=384,
+            distance=Distance.COSINE
+        )
+    )
+
+# =====================
+# VECTOR STORE
+# =====================
+self.vectorstore = Qdrant(
+    client=self.qdrant_client,
+    collection_name=self.collection_name,
+    embeddings=self.embeddings
+)

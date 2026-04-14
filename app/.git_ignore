@@ -1,0 +1,8 @@
+frag-env/
+qdrant_db/
+__pycache__/
+*.pyc
+.env
+*.db
+*.zip
+uploads/
